@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Collective Oasis | TSD SALD 2026</title>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand-light: #FAF3EB;
+      --sand: #F5E6D3;
+      --blue-deep: #1A2B4C;
+      --gold: #C5A065;
+      --accent: #E8D5B7;
+    }
+    * {
+      cursor: none !important;
+    }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--sand-light);
+      color: var(--blue-deep);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .view-transition-wrapper {
+      transition: opacity 0.8s cubic-bezier(0.7, 0, 0.3, 1), transform 0.8s cubic-bezier(0.7, 0, 0.3, 1), filter 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+    }
+    .view-hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      filter: blur(20px);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(45deg, #C5A065, #E8D5B7, #C5A065, #1A2B4C);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% auto;
+      animation: shine 8s linear infinite;
+    }
+    @keyframes shine {
+      to { background-position: 300% center; }
+    }
+    #custom-cursor {
+      width: 12px;
+      height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 20000;
+      mix-blend-mode: difference;
+      transition: transform 0.1s ease-out, width 0.3s ease, height 0.3s ease, background 0.3s ease, border-radius 0.3s ease;
+      transform: translate(-50%, -50%);
+      will-change: transform, left, top;
+    }
+    #custom-cursor.hovering {
+      transform: translate(-50%, -50%) scale(6);
+      background: #fff;
+      opacity: 0.3;
+    }
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(to right, #C5A065, #1A2B4C);
+      z-index: 20001;
+      transition: width 0.15s ease-out;
+    }
+    .shimmer {
+      background: linear-gradient(90deg, #f8fafc 25%, #f1f5f9 50%, #f8fafc 75%);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite linear;
+    }
+    @keyframes shimmer {
+      to { background-position: -200% 0; }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes zoom-in {
+      from { transform: scale(1.1); opacity: 0; filter: blur(20px); }
+      to { transform: scale(1); opacity: 1; filter: blur(0); }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      opacity: 0;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(26, 43, 76, 0.1);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="custom-cursor"></div>
+  <div class="scroll-progress" id="scroll-bar"></div>
+  <div id="root"></div>
+  <script type="module" src="index.tsx"></script>
+  <script>
+    const cursor = document.getElementById('custom-cursor');
+    const scrollBar = document.getElementById('scroll-bar');
+    
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    document.addEventListener('mouseover', (e) => {
+      const isInteractive = e.target.tagName === 'BUTTON' || 
+                           e.target.tagName === 'A' || 
+                           e.target.tagName === 'INPUT' || 
+                           e.target.tagName === 'TEXTAREA' || 
+                           e.target.tagName === 'SELECT' || 
+                           e.target.closest('button') || 
+                           e.target.closest('a');
+      if (isInteractive) {
+        cursor.classList.add('hovering');
+      } else {
+        cursor.classList.remove('hovering');
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      scrollBar.style.width = scrolled + "%";
+    }, { passive: true });
+  </script>
+</body>
+</html>
